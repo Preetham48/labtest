@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -23,6 +24,14 @@ pipeline {
         stage('Package') {
             steps {
                 bat 'mvn package'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
             }
         }
     }
