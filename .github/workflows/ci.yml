@@ -25,7 +25,7 @@ jobs:
       - name: Run Maven tests and package JAR
         run: mvn -B clean verify
 
-      - name: Upload built JAR for Docker job
+      - name: Upload built JAR
         uses: actions/upload-artifact@v4
         with:
           name: app-jar
@@ -46,6 +46,16 @@ jobs:
         with:
           name: app-jar
           path: target/
+
+      - name: Verify Docker Hub username
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          if [ -z "$DOCKERHUB_USERNAME" ]; then
+            echo "Docker Hub username is missing"
+            exit 1
+          fi
+          echo "Docker Hub username is configured"
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
